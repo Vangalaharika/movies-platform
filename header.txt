@@ -1,0 +1,27 @@
+<header>
+    <h1> ScreenScore </h1>
+    <input type="text" id="searchInput" placeholder="Search for a movie...">
+    <button id="searchBtn">Search</button>
+</header>
+
+<div id="loadingSpinner" style="display:none; text-align:center; margin:20px;">Loading...</div>
+
+<main id="movieResults"></main>
+
+<!-- Modal for movie details -->
+<div id="modalWrap" aria-hidden="true" class="modal">
+    <div class="modal-content">
+        <span id="closeModal" class="close" role="button" aria-label="Close modal">&times;</span>
+        <div id="modalPoster" class="modal-poster"></div>
+        <h2 id="modalTitle"></h2>
+        <p id="modalYear"></p>
+        <p id="modalRuntime"></p>
+        <p id="modalGenres"></p>
+        <p id="modalPlot"></p>
+        <div id="ratingStars"></div>
+        <textarea id="reviewText" placeholder="Write your review..."></textarea>
+        <button id="saveReview">Save Review</button>
+        <button id="clearReviews">Clear Reviews</button>
+        <div id="reviewsList"></div>
+    </div>
+</div>

@@ -1,0 +1,235 @@
+/* Body */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    align-items: center; /* Center horizontally */
+}
+
+/* Header */
+header {
+    background-color: #222;
+    color: white;
+    padding: 60px 20px 40px 20px; /* More top padding to center */
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    width: 100%;
+}
+
+/* ScreenScore Title - Centered & Bold */
+header h1 {
+    margin: 0;
+    font-size: 80px;          /* Bigger size */
+    font-weight: 900;         /* Extra bold */
+    color: #ffffff;           /* White text */
+    text-align: center;
+    display: block;
+    padding: 20px 0;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+    text-shadow: 2px 2px 12px rgba(0,0,0,0.5);
+}
+
+header h1:hover {
+    transform: scale(1.1);    /* Slight zoom on hover */
+    text-shadow: 3px 3px 15px rgba(255,255,255,0.8);
+}
+
+/* Search Bar Container */
+.header-search {
+    margin-top: 30px;         /* Spacing from ScreenScore */
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Search Input */
+header input {
+    padding: 12px;
+    width: 320px;
+    border-radius: 6px;
+    border: none;
+    font-size: 16px;
+}
+
+/* Search Button */
+header button {
+    padding: 12px 20px;
+    border-radius: 6px;
+    border: none;
+    background-color: #ff6600;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s ease, transform 0.3s ease;
+}
+
+header button:hover {
+    background-color: #e65c00;
+    transform: scale(1.05);
+}
+
+/* Movie Grid */
+#movieResults {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 40px 20px 20px 20px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Movie Card */
+.movie-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-align: center;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Movie Poster */
+.movie-card img {
+    width: 100%;
+    max-width: 180px;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0 auto;
+    display: block;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-card img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Movie Text */
+.movie-card h3 {
+    margin: 10px 0 5px 0;
+    font-size: 1.2rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.movie-card p {
+    margin: 5px 0;
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* Textarea & Button */
+textarea {
+    width: 100%;
+    height: 60px;
+    margin-top: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    padding: 5px;
+    resize: none;
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    border-color: #ff6600;
+    outline: none;
+}
+
+/* Movie Card Button */
+.movie-card button {
+    margin-top: 8px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 6px;
+    background-color: #28a745;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease, transform 0.3s;
+}
+
+.movie-card button:hover {
+    background-color: #218838;
+    transform: scale(1.05);
+}
+
+/* Stars */
+.stars {
+    display: flex;
+    justify-content: center;
+    margin-top: 5px;
+}
+
+.stars span {
+    font-size: 20px;
+    cursor: pointer;
+    color: gray;
+    transition: color 0.2s;
+}
+
+.stars span:hover,
+.stars span:hover ~ span {
+    color: gold;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background-color: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal[aria-hidden="false"] {
+    display: flex;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.modal-poster {
+    width: 100%;
+    height: 350px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.close {
+    position: absolute;
+    top:10px;
+    right:15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #ff6600;
+}
